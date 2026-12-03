@@ -7,7 +7,7 @@ pkgname=dingtalk-bin
 _pkgname=dingtalk
 _pkgname2=com.alibabainc.dingtalk
 # Default Linux download: https://www.dingtalk.com/win/d/qd=linux_amd64
-pkgver=8.3.1.261008001
+pkgver=9.0.0.261125002
 pkgrel=1.1
 pkgdesc="钉钉"
 arch=("x86_64" 'aarch64')
@@ -47,8 +47,8 @@ sha512sums=('997fe19e8a056c84a65b3f4c438c0b3e97d1a6acd6f3d17c54846216afb70a757cb
             '87c539df12e76400315af7b9f94a5c259c1a61adf93b6f84442b43bb154d4da7d68cfd6c4d62fe2fe3d50d155fff39fb3989e184252b3de493d44ff28464170e'
             'f9cb5662ecd56a665d49d6cdca2d6d47cd4c7965f3f0b7c5df25d4e77b5e413e29cca82510bd736ab704a73566f69466942cb2e8237352718d2b10035e357606'
             '5f05f90704526fbd16371f6f9deaa171a3cac25a103b21daba72a3028ab7cdf9b566a3ac7842c6ce88d30cc29fe0c8b989c77aa36daab73793a827a1a0d6c775')
-sha512sums_x86_64=('cf2eb13e6095e7bc68a3f0d83ac09aebe1d041ef2b135d3d44f0d3c142199317eb9d391988d2bd76968d5a0db795a1371d6cbfc913c5be6228f4bba836cb6416')
-sha512sums_aarch64=('d2930a76230b5e7996f99a17622ac6763fa0019c2e50cd07fc3abcb1f95a547143ae4e9a60d8f5c125490b8de8fe31d72ddc83ce13791cd850364950984a52bc')
+sha512sums_x86_64=('254610f248dea1592f9f5c2c8e184a5bb06c915120d5d637963dae0623a1157277ce7870df428142b908d8ad80ccd0605e82a9598d240a55efded97acb4de2ca')
+sha512sums_aarch64=('57638e244eb5526133364c1327642ed806f443bbc8f6738a28ee6765ae7c0c425ff2203e76247a5c1e3f07b0e5a28f76c291b39a7ed19696b30a3a015c758030')
 
 prepare() {
     tar -Jxf data.tar.xz -C "${srcdir}"
@@ -56,10 +56,11 @@ prepare() {
 
 package() {
     cd "${srcdir}"
+    local release_dir="opt/apps/${_pkgname2}/files/${pkgver%.*}-Release.${pkgver##*.}"
 
     mkdir -p "${pkgdir}/opt/${_pkgname}/release"
     mkdir -p "${pkgdir}/usr/share/doc/"
-    cp -a "opt/apps/${_pkgname2}/files/"*-Release.*/. "${pkgdir}/opt/${_pkgname}/release/"
+    cp -a "${release_dir}/." "${pkgdir}/opt/${_pkgname}/release/"
     cp -a "opt/apps/${_pkgname2}/files/version" "${pkgdir}/opt/${_pkgname}/"
     cp -a "opt/apps/${_pkgname2}/files/doc/${_pkgname2}" "${pkgdir}/usr/share/doc/${_pkgname}"
 
