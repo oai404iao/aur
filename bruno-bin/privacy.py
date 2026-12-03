@@ -28,7 +28,7 @@ def patch(root):
     text = path.read_text()
     # Optional analytics correlation IDs are not license/device credentials.
     text, count = re.subn(
-        r"(?m)^( +)(appDistinctId|posthogDistinctId)$", r"\1\2: undefined", text
+        r"(?m)^( +)(appDistinctId|posthogDistinctId)(,?)$", r"\1\2: undefined\3", text
     )
     if count != 3:
         raise ValueError(f"Expected three license analytics fields, found {count}")

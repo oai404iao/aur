@@ -26,20 +26,26 @@ class PrivacyTests(unittest.TestCase):
             (root / "src/ipc").mkdir()
             (root / "src/utils").mkdir()
             (root / "web").mkdir()
-            (root / "package.json").write_text('{"version":"4.3.0"}')
+            (root / "package.json").write_text('{"version":"4.4.0"}')
             (root / "src/store/preferences.js").write_text(
                 "downloadUpdates: true\ntelemetry: {\n    enabled: true\n"
                 "'autoupdate.downloadUpdates', true\n'telemetry.enabled', true"
             )
             (root / "src/ipc/updater.js").write_text("if (isPortableBuild()) { return; }")
-            (root / "src/utils/license.js").write_text(
-                "    appDistinctId\n        appDistinctId\n        posthogDistinctId\n"
+            license_file = root / "src/utils/license.js"
+            license_file.write_text(
+                "    appDistinctId\n        appDistinctId\n"
+                "        posthogDistinctId,\n        ...getClientContext()\n"
                 "  if (appDistinctId) {\n    body.appDistinctId = appDistinctId;\n  }"
             )
             renderer = root / "web/index.js"
             renderer.write_text('let a="phc_one",b="phc_two";')
             privacy.patch(root)
-            privacy.check(root, "4.3.0")
+            privacy.check(root, "4.4.0")
+            self.assertIn(
+                "posthogDistinctId: undefined,\n        ...getClientContext()",
+                license_file.read_text(),
+            )
             self.assertEqual(renderer.read_text(), 'let a="",b="";')
             with self.assertRaises(ValueError):
                 privacy.patch(root)
@@ -47,7 +53,7 @@ class PrivacyTests(unittest.TestCase):
                 privacy.check(root, "0.0.0")
             renderer.write_text('let a="phc_remaining";')
             with self.assertRaises(ValueError):
-                privacy.check(root, "4.3.0")
+                privacy.check(root, "4.4.0")
 
 
 if __name__ == "__main__":
