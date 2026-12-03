@@ -10,7 +10,7 @@
 | [`pnpm-bin/`](pnpm-bin/) | `pnpm-bin` | pnpm 官方 GitHub Releases 的 Linux x64 二进制 |
 | [`pi/`](pi/) | `pi` | Pi 官方发布的 npm 包，通过 pnpm 固定生产依赖 |
 | [`bruno-bin/`](bruno-bin/) | `bruno-bin` | Bruno 官方 GitHub Releases 的 Linux x64 DEB，本地禁用更新及遥测 |
-| [`rbw/`](rbw/) | `rbw-oai404iao-git` | oai404iao/rbw 的 `fix/refresh-token-rotation` 持续维护分支 |
+| [`rbw/`](rbw/) | `rbw-oai404iao-git` | oai404iao/rbw 的 `main` 分支 |
 
 钉钉的本地修复、运行限制及测试记录见
 [`dingtalk-bin/README.md`](dingtalk-bin/README.md)。

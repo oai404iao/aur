@@ -1,6 +1,6 @@
 pkgbase = rbw-oai404iao-git
-	pkgdesc = Unofficial Bitwarden CLI (personal refresh-token rotation branch)
-	pkgver = 1.15.0.r3.g4b8d201
+	pkgdesc = Unofficial Bitwarden CLI (personal fork)
+	pkgver = 1.15.0.r4.gfd8015a
 	pkgrel = 1
 	url = https://github.com/oai404iao/rbw
 	arch = x86_64
@@ -9,13 +9,13 @@ pkgbase = rbw-oai404iao-git
 	makedepends = cargo
 	depends = glibc
 	depends = gcc-libs
-	depends = pinentry
 	depends = ca-certificates
 	optdepends = xdg-utils: open browser for SSO login
+	optdepends = zenity: graphical unlock on Linux
 	provides = rbw=1.15.0
 	conflicts = rbw
 	options = !lto
-	source = rbw::git+https://github.com/oai404iao/rbw.git#branch=fix/refresh-token-rotation
+	source = rbw::git+https://github.com/oai404iao/rbw.git#branch=main
 	sha256sums = SKIP
 
 pkgname = rbw-oai404iao-git

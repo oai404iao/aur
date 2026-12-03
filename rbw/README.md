@@ -7,7 +7,7 @@
 ## 来源与版本
 
 源码来自公开 fork [oai404iao/rbw](https://github.com/oai404iao/rbw) 的
-`fix/refresh-token-rotation` 分支，不使用本机源码或认证 URL。
+`main` 分支，不使用本机源码或认证 URL。
 每次构建都会获取该分支最新提交；维护修复时继续推送到同一分支。
 Cargo 使用上游 `Cargo.lock`，下载依赖时 `--locked`，编译时 `--frozen`。
 禁用 makepkg 的 LTO，避免 ring 的 GCC LTO 原生对象与 Rust LLD 链接器不兼容。
@@ -43,12 +43,15 @@ makepkg 检查缺失依赖，但这些命令不安装依赖或软件。构建产
 
 ## 切换注意事项
 
-应在获准的维护窗口内同时切换软件包并重启已有的 `rbw-agent`：旧 agent
-不会遵守新版本的跨进程刷新锁，仅替换磁盘上的程序不能修复正在运行的旧进程。
+应在获准的维护窗口内同时切换软件包并重启已有的 `rbw-agent`：CLI 和 agent 必须使用匹配的本地协议版本。
 新 CLI 会通过协议识别旧 agent，提示手动切换，不会自动发送 Quit。
-先安装新包，再在获准的维护窗口手动执行 `rbw stop-agent`，由后续用户操作
-启动新版 agent。停止 agent 会清除内存中的密钥，可能中断正在使用它的 Pi；
+先安装新包，再在获准的维护窗口手动执行 `rbw stop-agent`，然后在前台执行 `rbw unlock`，启动新版 agent 并重新解锁。停止 agent 会清除内存中的密钥，可能中断正在使用它的 Pi；
 应事先协调，而不是让后台任务处理切换。本包没有自动安装钩子或自动重启行为。
+
+## 解锁
+
+前台终端执行 `rbw unlock`。Linux 桌面可用 `rbw unlock --gui` 打开 Zenity 窗口。
+SSH agent 请求在锁库时直接返回，脚本可在运行前由用户解锁。
 
 ## 交互式重新认证
 
@@ -58,8 +61,8 @@ makepkg 检查缺失依赖，但这些命令不安装依赖或软件。构建产
 rbw sync --reauth
 ```
 
-该恢复入口仅供终端用户主动调用：先通过 pinentry 确认，再走现有密码和
-双重认证流程。普通 `rbw sync`、内部同步、后台任务和 Pi 调用不新增交互提示，
+恢复由前台 `rbw` 确认，然后按提示输入主密码和双重认证码。Linux 桌面也可
+使用 `rbw sync --reauth --gui`，需要安装 `zenity`。普通 `rbw sync`、内部同步、后台任务和 Pi 调用不新增交互提示，
 不要向这些调用自动追加 `--reauth`。
 
 恢复不执行 purge 或 stop-agent，也不预先删除缓存。只有认证、同步及解密校验
