@@ -1,7 +1,7 @@
 # Maintainer: ProxyShard <support@proxyshard.com>
 
 pkgname=shardx-launcher-bin
-pkgver=2.1.8
+pkgver=2.1.9
 pkgrel=1
 pkgdesc='Anti-detect browser launcher for the ShardX Chromium engine'
 arch=('x86_64')
@@ -47,7 +47,7 @@ source=(
 )
 noextract=("${_debfile}")
 sha256sums=(
-  '2a2e9fe5f4dab96abfef19727089a24119e631308938b64815b8da80fba23823'
+  '90aa7261d3efae16b58f3944a6c07cf01643db4aa4f163b89ca0afdac4ff8587'
   '2025860f56aed0594d00ae13af01f36529e4dc46f1967f7f274b33631f94edb1'
 )
 

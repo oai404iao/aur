@@ -1,6 +1,6 @@
 pkgbase = shardx-launcher-bin
 	pkgdesc = Anti-detect browser launcher for the ShardX Chromium engine
-	pkgver = 2.1.8
+	pkgver = 2.1.9
 	pkgrel = 1
 	url = https://github.com/ProxyShard/ShardBrowser
 	install = shardx-launcher-bin.install
@@ -30,16 +30,16 @@ pkgbase = shardx-launcher-bin
 	depends = unzip
 	depends = webkit2gtk-4.1
 	optdepends = xdg-utils: open external links from the launcher
-	provides = shardx-launcher=2.1.8
-	provides = shard-x-launcher=2.1.8
+	provides = shardx-launcher=2.1.9
+	provides = shard-x-launcher=2.1.9
 	conflicts = shardx-launcher
 	conflicts = shard-x-launcher
-	noextract = ShardBrowser.Launcher_2.1.8_amd64.deb
+	noextract = ShardBrowser.Launcher_2.1.9_amd64.deb
 	options = !strip
 	options = !debug
-	source = ShardBrowser.Launcher_2.1.8_amd64.deb::https://github.com/ProxyShard/ShardBrowser/releases/download/v2.1.8/ShardBrowser.Launcher_2.1.8_amd64.deb
-	source = LICENSE::https://raw.githubusercontent.com/ProxyShard/ShardBrowser/v2.1.8/LICENSE
-	sha256sums = 2a2e9fe5f4dab96abfef19727089a24119e631308938b64815b8da80fba23823
+	source = ShardBrowser.Launcher_2.1.9_amd64.deb::https://github.com/ProxyShard/ShardBrowser/releases/download/v2.1.9/ShardBrowser.Launcher_2.1.9_amd64.deb
+	source = LICENSE::https://raw.githubusercontent.com/ProxyShard/ShardBrowser/v2.1.9/LICENSE
+	sha256sums = 90aa7261d3efae16b58f3944a6c07cf01643db4aa4f163b89ca0afdac4ff8587
 	sha256sums = 2025860f56aed0594d00ae13af01f36529e4dc46f1967f7f274b33631f94edb1
 
 pkgname = shardx-launcher-bin
