@@ -31,8 +31,9 @@ make check
 git diff --check
 ```
 
-需要 Arch 基础构建工具、Git、Cargo/Rust 和 PKGBUILD 中声明的运行依赖；
-makepkg 检查缺失依赖，但这些命令不安装依赖或软件。构建产物保留在本目录；
+需要 Arch 基础构建工具。makepkg 检查 Git 和运行依赖。`prepare()` 从 `PATH`
+调用 `cargo --version` 和 `rustc --version`，无需通过 pacman 安装 Rust 工具链。
+上述命令不安装依赖或软件。构建产物保留在本目录；
 `src/`、`pkg/`、Git 镜像缓存 `rbw/` 和包归档不进入 Git，不自动清理。
 
 构建仅执行新二进制的 `gen-completions` 和 `--version`，不会运行其他 rbw
